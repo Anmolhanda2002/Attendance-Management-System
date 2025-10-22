@@ -1,0 +1,208 @@
+:root {
+  --background-color: #ffffff;
+  --text-color: black;
+  --border-color: #ddd;
+  --card-background: #fff;
+  --card-hover-color: #007bff;
+  --label-color: #555;
+  --hover-text-color: #000000;
+}
+
+body.dark {
+  --background-color: #1d2226;
+  --text-color: #ffffff;
+  --border-color: transparent;
+  --card-background: #2c343e;
+  --card-hover-color: #007bff;
+  --label-color: #ccc;
+  --hover-text-color: #ffffff;
+}
+
+/* === Dashboard Cards === */
+
+.dashboard-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  color: var(--text-color);
+}
+
+.dashboard-card {
+  background-color: var(--card-background);
+  /* border: 1px solid var(--border-color); */
+  border-radius: 12px;
+  flex: 1 1 calc(25% - 1rem);
+  max-width: calc(25% - 1rem);
+  min-width: 200px;
+  padding: 1.6rem 0.3rem;
+  display: flex;
+  align-items: center;
+  transition: transform 0.2s;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.dashboard-card:hover {
+  transform: translateY(-4px);
+}
+
+.dashboard-card-content {
+    display: flex
+;
+    align-items: center;
+    width: 100%;
+    gap: 17px;
+    padding-left: 31px;
+}
+
+.dashboard-image {
+  width: 40px;
+  height: 60px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.dashboard-image {
+  filter: brightness(0) invert(1.85);
+}
+
+.dashboard-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.dashboard-user-number {
+  font-size: 20px;
+  font-weight: 600;
+  /* color: var(--text-color); */
+  color: white;
+}
+
+.dashboard-label {
+  font-size: 14px;
+  color: white;
+}
+
+/* Responsive */
+@media (max-width: 1190px) {
+  .dashboard-card {
+    flex: 1 1 calc(50% - 1rem);
+    max-width: calc(50% - 1rem);
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-user-number {
+    font-size: 1.5rem;
+  }
+
+  .dashboard-label {
+    font-size: 0.8rem;
+  }
+
+  .dashboard-info {
+    padding-left: 0.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-card {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
+
+/* === Upcoming Birthday & Leave Section === */
+
+.upcoming-birthday-container {
+  margin-top: 3rem;
+}
+
+.upcoming-birthday-card {
+  flex: 1;
+  height: 100%;
+  max-height: 300px;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  color: var(--hover-text-color);
+}
+
+.upcoming-birthday-title {
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.upcoming-birthday-list {
+  flex-grow: 1;
+  overflow-y: auto;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--card-background) transparent;
+}
+
+
+.upcoming-birthday-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding-bottom: 0.25rem;
+  gap: 0.5rem;
+  flex-wrap: nowrap;
+}
+
+.upcoming-birthday-item span:first-child {
+  width: 50%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;       /* optional: if you still want a single line */
+  
+  text-overflow: unset; 
+}
+
+
+.upcoming-birthday-item span:last-child {
+  width: auto;
+  flex: 1;
+  text-align: left;
+  white-space: nowrap;       /* optional: if you still want a single line */
+  overflow: visible;         /* allow full content */
+  text-overflow: unset;      /* remove ellipsis */
+}
+
+.upcoming-birthday-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.upcoming-birthday-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.upcoming-birthday-list::-webkit-scrollbar-thumb {
+  background-color: var(--card-hover-color);
+  border-radius: 10px;
+}
+
+.upcoming-birthday-list::-webkit-scrollbar-thumb:hover {
+  background-color: var(--card-background);
+}
+
+/* style={{backgroundColor:"#efc702"}}
+style={{backgroundColor:"#d71313"}}
+#146e14
+#960c9f
+*/

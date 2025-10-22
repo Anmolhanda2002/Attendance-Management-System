@@ -1,0 +1,259 @@
+/* ================== */
+/* Theme Variables    */
+/* ================== */
+
+/* Light Mode */
+:root {
+  --background-color: #f9fafb;
+  --form-background: #ffffff;
+  --border-color: #e5e7eb;
+  --input-background: #ffffff;
+  --input-focus-border: #5856d6;
+  --input-focus-shadow: rgba(88, 86, 214, 0.2);
+  --button-background: #5856d6;
+  --button-hover: #4644c0;
+  --text-color: #1f2937;
+  --label-color: #4b5563;
+  --hover-shadow: rgba(0, 0, 0, 0.1);
+
+  --border-radius: 12px;
+  --transition-speed: 0.3s ease;
+  --font-size: 16px;
+  --padding: 12px 16px;
+  --max-width: 600px;
+}
+
+/* Dark Mode */
+body.dark {
+  --background-color: #1d222b;
+  --form-background: #323a49;
+  --border-color: #444950;
+  --input-background: #2c353d;
+  --input-focus-border: #6360ff;
+  --input-focus-shadow: rgba(254, 119, 67, 0.3);
+  --button-background: #6360ff;
+  --button-hover: #4f4ccc;
+  --text-color: #f3f4f6;
+  --label-color: #cbd5e1;
+  --hover-shadow: rgba(0, 0, 0, 0.3);
+}
+
+/* ================== */
+/* Message Overlay    */
+/* ================== */
+
+.message-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 1rem;
+}
+
+/* ================== */
+/* Popup Container    */
+/* ================== */
+
+.message-popup {
+  background: var(--form-background);
+  color: var(--text-color);
+  border-radius: var(--border-radius);
+  box-shadow: 0 10px 30px var(--hover-shadow);
+  overflow: hidden;
+  max-width: var(--max-width);
+  width: 100%;
+  animation: fadeInScale 0.6s ease-out forwards;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* Animation */
+@keyframes fadeInScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ================== */
+/* Content Sections   */
+/* ================== */
+
+.bg-image-container,
+.message-video-container {
+  position: relative;
+  text-align: center;
+}
+
+.background-image,
+.background-video {
+  width: 100%;
+  height: 55vh;
+  max-height: 300px;
+  object-fit: cover;
+  border-bottom: 3px solid var(--button-background);
+}
+
+.overlay-content {
+  background: var(--form-background);
+  color: var(--text-color);
+  text-align: center;
+}
+
+.message-title {
+  margin: 1rem 0 0.5rem;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.message-description {
+  font-size: 1rem;
+  color: var(--label-color);
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.message-image {
+  max-width: 100%;
+  max-height: 300px;
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 8px var(--hover-shadow);
+  margin-bottom: 1rem;
+}
+
+/* ================== */
+/* Button Styling     */
+/* ================== */
+
+.button-group {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.action-button {
+  padding: 0.6rem 1.4rem;
+  background-color: var(--button-background);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background var(--transition-speed), transform 0.2s ease;
+  flex: 1 1 120px;
+  max-width: 200px;
+}
+
+.action-button:hover {
+  background-color: var(--button-hover);
+  transform: translateY(-2px);
+}
+
+/* ================== */
+/* Loader Animation   */
+/* ================== */
+
+.loader-container {
+  position: fixed;
+  inset: 0;
+  background: #000000aa;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+}
+
+.loader {
+  border: 4px solid #eee;
+  border-top: 4px solid var(--button-background);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ================== */
+/* Responsive Tweaks  */
+/* ================== */
+
+@media (max-width: 480px) {
+  .message-title {
+    font-size: 1.3rem;
+  }
+
+  .message-description {
+    font-size: 0.95rem;
+  }
+
+  .overlay-content {
+    padding: 1rem;
+  }
+
+  .action-button {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-height: 500px) {
+  .message-popup {
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+}
+.message-video-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--border-radius);
+}
+
+/* Video as background */
+.background-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0.4; /* Adjust for better contrast with foreground */
+  pointer-events: none;
+}
+
+/* Content over the video */
+.overlay-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+
+  border-radius: var(--border-radius);
+  color: #fff;
+}
+
+
+.no-message-container {
+  text-align: center;
+  padding: 20px;
+}
+
+.no-message-container .action-button {
+  margin-top: 10px;
+}

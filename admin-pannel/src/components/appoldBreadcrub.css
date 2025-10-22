@@ -1,0 +1,17 @@
+.c-breadcrumb {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.c-breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+  content: "/";
+  color: #aaa;
+}
+.breadcrumb-item a {
+  color: inherit;      /* Use the parent text color */
+  text-decoration: none; /* Remove underline */
+}
+
+.breadcrumb-item a:hover {
+  text-decoration: underline;
+}

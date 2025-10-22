@@ -1,0 +1,36 @@
+// If you want to override variables do it here
+@import "variables";
+
+// Import styles
+@import "@coreui/coreui/scss/coreui";
+@import "@coreui/chartjs/scss/coreui-chartjs";
+
+// Vendors
+@import "vendors/simplebar";
+
+// Custom styles for this theme
+@import "theme";
+
+// If you want to add custom CSS you can put it here
+@import "custom";
+
+[data-coreui-theme=dark] .text-bg-success{
+    color: white !important;
+}
+
+[data-coreui-theme=dark] .text-bg-warning {
+  color: white;
+}
+
+.form-control , .form-select{
+  border-color:#bfbfbf !important;
+}
+.form-select {
+  padding: 10px 10px !important;
+}
+.text-bg-warning {
+  color: white !important;
+}
+.simplebar-scrollable-y .ImageLogo {
+width: 70px !important; 
+}

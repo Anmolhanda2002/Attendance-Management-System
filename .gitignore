@@ -1,0 +1,5 @@
+/admin-pannel/node_modules/*
+/admin-pannel/build/*
+/admin-pannel/.env
+/Backend/node_modules/*
+/Backend/.env

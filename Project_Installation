@@ -1,0 +1,46 @@
+Project Setup Instructions
+Step 1: Install Dependencies
+In both the frontend and backend directories, run the following command to install the necessary packages:
+
+
+command = npm install
+
+Step 2: Start the Backend
+Start the backend server using Nodemon. Run:
+
+
+command = npx nodemon index
+Note: This process may take some time to upload the data. Please do not interrupt it.
+
+Step 3: Seed the Database
+Once the backend server is running and the port is displayed in your terminal, run the following command to seed the database with the admin user:
+
+
+ command = npx knex seed:run
+Step 4: Start the Frontend
+In a separate terminal window, navigate to the frontend directory and start the frontend application:
+
+
+command = npm start
+
+Admin Credentials
+After completing the setup, you can log in with the following credentials:
+
+Email: admin@gmail.com
+Password: admin
+Adding Employees and HR
+You can now proceed to add employees and HR personnel as needed.
+
+env forntend
+REACT_APP_BASE_URL=
+# REACT_APP_BASE_URL=
+
+env backend
+DATABASE_HOST=
+DATABASE_USER=
+DATABASE_PASS=
+DATABASE=
+PORT=
+JWT_SECRET=
+EMAIL_USER=//for sendd the email
+EMAIL_PASS= //app passowrd forget password

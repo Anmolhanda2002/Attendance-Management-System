@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&family=Winky+Sans:ital,wght@0,300..900;1,300..900&display=swap');
+
+
+:root {
+  --background-color: #881010;
+  --text-color: black;
+  --border-color: #ccc;
+  --form-bg: white;
+  --button-bg: #5856d6;
+  --button-hover-bg: #3c75e0;
+  --border: 1px solid black;
+  --box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+body.dark {
+  --background-color: #1d2226;
+  --text-color: #ffffff;
+  --border-color: #444;
+  --form-bg: #2c2f36;
+  --button-bg: #5856d6;
+  --button-hover-bg: #3c75e0;
+  --border: none;
+  --box-shadow: none;
+}
+body{
+  background-color: var(--background-color);
+  color: var(--text-color) !important;
+}
+
+.EditDeleteBackground{
+  background-color: white;
+  border-radius: 50%;
+  width: 200px;
+}
+
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Remove the spinner in Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+*{
+  text-transform: capitalize !important;
+  font-family: "Poppins", sans-serif !important;
+  font-optical-sizing: auto !important;
+}
+
+
+.sidebar-nav .nav-group .nav-group-items{
+  margin-left: 30px !important;
+}
+
+
+/* ---------------------new css -------------------------- */
+.header > .container,
+.header > .container-fluid,
+.header > .container-sm,
+.header > .container-md,
+.header > .container-lg,
+.header > .container-xl,
+.header > .container-xxl,
+.header .navbar > .container,
+.header .navbar > .container-fluid,
+.header .navbar > .container-sm,
+.header .navbar > .container-md,
+.header .navbar > .container-lg,
+.header .navbar > .container-xl,
+.header .navbar > .container-xxl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  min-width: 0;    
+}
+
+[data-coreui-theme=dark] .text-bg-warning {
+  color: white;
+}
+
+.text-bg-warning {
+  color: white !important;
+}

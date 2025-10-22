@@ -1,0 +1,35 @@
+/* BirthdaySwal.css */
+
+@keyframes birthdayZoomIn {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes birthdayZoomOut {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+}
+
+.swal2-popup.birthday-popup {
+  animation-duration: 0.5s;
+}
+
+.swal2-popup.birthday-popup.swal2-show {
+  animation-name: birthdayZoomIn;
+}
+
+.swal2-popup.birthday-popup.swal2-hide {
+  animation-name: birthdayZoomOut;
+}
