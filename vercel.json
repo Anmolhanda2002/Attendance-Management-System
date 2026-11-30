@@ -1,0 +1,55 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "admin-pannel/build",
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/user/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/admin/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/document/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/subscribe",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/uploads/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/messageImage/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/Images/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/uploadDocument/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/stockinventoryimages/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "Backend/**"
+    }
+  }
+}

@@ -33,13 +33,39 @@ const DocuemntUploadRotuer = require("./route/DocumentUploadRoute/Document.js");
 const cookieParser = require("cookie-parser");
 app.use(
   cors({
-    origin: "http://localhost:3000",
+    origin: (origin, callback) => {
+      if (!origin) return callback(null, true);
+
+      const allowedOrigins = (process.env.ALLOWED_ORIGINS ||
+        "http://localhost:3000")
+        .split(",")
+        .map((value) => value.trim())
+        .filter(Boolean);
+
+      callback(null, allowedOrigins.includes(origin));
+    },
     credentials: true,
   })
 );
 app.use(cookieParser());
 
-startCrons();
+if (!process.env.VERCEL) {
+  startCrons();
+}
+
+let serverlessInitialization;
+if (process.env.VERCEL) {
+  app.use(async (req, res, next) => {
+    try {
+      serverlessInitialization ||= initializeDatabase();
+      await serverlessInitialization;
+      next();
+    } catch (error) {
+      console.error("Database initialization failed:", error);
+      res.status(500).json({ error: "Database unavailable" });
+    }
+  });
+}
 // =================
 // app.use(
 //   cors({
@@ -298,7 +324,9 @@ const startServer = async () => {
   }
 };
 
-startServer();
+if (require.main === module) {
+  startServer();
+}
 
 const gracefulShutdown = async () => {
   try {

@@ -54,9 +54,9 @@ const insertData = async () => {
 
     process.stdout.write('Please wait, the data is loading...');
 
-    const citiesData = JSON.parse(fs.readFileSync('cities.json', 'utf8')).cities;
-    const countriesData = JSON.parse(fs.readFileSync('countries.json', 'utf8')).countries;
-    const statesData = JSON.parse(fs.readFileSync('states.json', 'utf8')).states;
+    const citiesData = JSON.parse(fs.readFileSync(__dirname + '/cities.json', 'utf8')).cities;
+    const countriesData = JSON.parse(fs.readFileSync(__dirname + '/countries.json', 'utf8')).countries;
+    const statesData = JSON.parse(fs.readFileSync(__dirname + '/states.json', 'utf8')).states;
 
     for (const country of countriesData) {
       await db.countries.findOrCreate({ where: country });
